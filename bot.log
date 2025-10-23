@@ -1,0 +1,28 @@
+2025-10-23 16:56:07,579 - config - ERROR - Error placing market order: Price must be a number
+2025-10-23 16:56:15,925 - config - ERROR - Error placing limit order: Invalid symbol format. Expected: XXXUSDT
+2025-10-23 17:07:24,010 - config - ERROR - Error placing limit order: Invalid symbol format. Expected: XXXUSDT
+2025-10-23 17:09:17,004 - config - INFO - Placing market order: BUY 0.001 BTCUSDT
+2025-10-23 17:09:18,424 - config - ERROR - Error placing market order: APIError(code=-1022): Signature for this request is not valid.
+Traceback (most recent call last):
+  File "D:\Shekhar_binance_bot\src\market_orders.py", line 34, in place_market_order
+    order = client.futures_create_order(
+        symbol=symbol,
+    ...<2 lines>...
+        quantity=quantity
+    )
+  File "D:\Shekhar_binance_bot\venv\Lib\site-packages\binance\client.py", line 6504, in futures_create_order
+    return self._request_futures_api('post', 'order', True, data=params)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Shekhar_binance_bot\venv\Lib\site-packages\binance\client.py", line 383, in _request_futures_api
+    return self._request(method, uri, signed, True, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Shekhar_binance_bot\venv\Lib\site-packages\binance\client.py", line 359, in _request
+    return self._handle_response(self.response)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "D:\Shekhar_binance_bot\venv\Lib\site-packages\binance\client.py", line 368, in _handle_response
+    raise BinanceAPIException(response, response.status_code, response.text)
+binance.exceptions.BinanceAPIException: APIError(code=-1022): Signature for this request is not valid.
+2025-10-23 17:20:12,119 - config - INFO - Placing market order: BUY 0.001 BTCUSDT
+2025-10-23 17:20:12,473 - config - INFO - Market order executed: {'orderId': 6738504305, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': '8qaIgkrbHvzHv8gnih1NTm', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.001', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1761220212225}
+2025-10-23 17:20:23,552 - config - INFO - Placing market order: BUY 0.01 BTCUSDT
+2025-10-23 17:20:23,897 - config - INFO - Market order executed: {'orderId': 6738526392, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'w95SQPFtyxNwmd28wmlchW', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.010', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1761220223652}
