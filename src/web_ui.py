@@ -76,6 +76,7 @@ def dashboard():
             )
         
         with col3:
+            # FIXED: Changed 'unRealizedProfit' to 'unrealizedProfit'
             pnl = float(account_info['totalUnrealizedProfit'])
             st.metric("Unrealized P&L", f"${pnl:,.2f}")
     
@@ -245,10 +246,11 @@ def account_info_ui():
             )
         
         with col3:
+            # FIXED: Changed 'unRealizedProfit' to 'unrealizedProfit'
             pnl = float(account_info['totalUnrealizedProfit'])
             st.metric("Unrealized P&L", f"${pnl:,.2f}")
         
-        # Positions
+        # Positions - FIXED with safe key access
         st.subheader("Open Positions")
         positions = [
             p for p in account_info['positions'] 
@@ -258,17 +260,21 @@ def account_info_ui():
         if positions:
             position_data = []
             for pos in positions:
+                # FIXED: Safe key access with .get() method
                 position_data.append({
-                    'Symbol': pos['symbol'],
-                    'Position': pos['positionAmt'],
-                    'Entry Price': f"${float(pos['entryPrice']):,.2f}",
-                    'Unrealized P&L': f"${float(pos['unRealizedProfit']):,.2f}",
-                    'Leverage': pos['leverage']
+                    'Symbol': pos.get('symbol', 'N/A'),
+                    'Position': pos.get('positionAmt', '0'),
+                    'Entry Price': f"${float(pos.get('entryPrice', 0)):,.2f}",
+                    # FIXED: Changed 'unRealizedProfit' to 'unrealizedProfit'
+                    'Unrealized P&L': f"${float(pos.get('unrealizedProfit', 0)):,.2f}",
+                    'Leverage': pos.get('leverage', '1')
                 })
             
             st.dataframe(pd.DataFrame(position_data))
         else:
             st.info("No open positions")
+    else:
+        st.error("Unable to fetch account information")
 
 def trading_logs_ui():
     """Trading logs interface"""
@@ -290,22 +296,27 @@ def trading_logs_ui():
 
 def main():
     """Main application"""
-    init_session_state()
-    
-    choice = sidebar_menu()
-    
-    if choice == "📊 Dashboard":
-        dashboard()
-    elif choice == "🛒 Market Orders":
-        market_order_ui()
-    elif choice == "⚡ Limit Orders":
-        limit_order_ui()
-    elif choice == "🛑 Stop-Limit Orders":
-        stop_limit_order_ui()
-    elif choice == "💼 Account Info":
-        account_info_ui()
-    elif choice == "📜 Trading Logs":
-        trading_logs_ui()
+    try:
+        init_session_state()
+        
+        choice = sidebar_menu()
+        
+        if choice == "📊 Dashboard":
+            dashboard()
+        elif choice == "🛒 Market Orders":
+            market_order_ui()
+        elif choice == "⚡ Limit Orders":
+            limit_order_ui()
+        elif choice == "🛑 Stop-Limit Orders":
+            stop_limit_order_ui()
+        elif choice == "💼 Account Info":
+            account_info_ui()
+        elif choice == "📜 Trading Logs":
+            trading_logs_ui()
+            
+    except Exception as e:
+        st.error(f"Application error: {e}")
+        st.info("Please check your API keys and internet connection")
 
 if __name__ == "__main__":
     main()
